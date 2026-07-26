@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build -- --base=/demo_1/
+      - run: npm run build -- --base=/card_2only_demo_1/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
