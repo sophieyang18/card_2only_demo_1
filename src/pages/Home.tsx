@@ -8,6 +8,7 @@ import { InspirationGrid } from '@/components/InspirationGrid'
 import { InspirationDetail } from '@/components/InspirationDetail'
 import { RoutineGeneration } from '@/components/RoutineGeneration'
 import { GuideTip } from '@/components/GuideTip'
+import { FavoritesDrawer } from '@/components/FavoritesDrawer'
 import { useWorkbenchStore } from '@/store/workbenchStore'
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
         <InspirationGrid />
       </div>
       <InspirationDetail />
+      <FavoritesDrawer />
       <RoutineGeneration />
       <GuideTip />
       {toast && (

@@ -10,6 +10,7 @@ interface WorkbenchState {
   toast: string
   selectedItemId: string
   generatedItemId: string
+  favoritesPanelOpen: boolean
   filters: FilterState
   items: InspirationItem[]
   setAnnouncementVisible: (visible: boolean) => void
@@ -22,6 +23,8 @@ interface WorkbenchState {
   closeDetail: () => void
   openGeneratedVideo: (id: string) => void
   closeGeneratedVideo: () => void
+  openFavoritesPanel: () => void
+  closeFavoritesPanel: () => void
   setKeyword: (keyword: string) => void
   setSort: (sort: SortKey) => void
   setFilter: (key: keyof FilterState, value: string | boolean) => void
@@ -54,6 +57,7 @@ export const useWorkbenchStore = create<WorkbenchState>((set) => ({
   toast: '',
   selectedItemId: '',
   generatedItemId: '',
+  favoritesPanelOpen: false,
   filters: initialFilters,
   items: inspirations,
   setAnnouncementVisible: (visible) => set({ announcementVisible: visible }),
@@ -66,6 +70,8 @@ export const useWorkbenchStore = create<WorkbenchState>((set) => ({
   closeDetail: () => set({ selectedItemId: '' }),
   openGeneratedVideo: (id) => set({ selectedItemId: '', generatedItemId: id }),
   closeGeneratedVideo: () => set({ generatedItemId: '' }),
+  openFavoritesPanel: () => set({ favoritesPanelOpen: true }),
+  closeFavoritesPanel: () => set({ favoritesPanelOpen: false }),
   setKeyword: (keyword) => set((state) => ({ filters: { ...state.filters, keyword } })),
   setSort: (sort) => set((state) => ({ filters: { ...state.filters, sort } })),
   setFilter: (key, value) => set((state) => ({ filters: { ...state.filters, [key]: value } })),

@@ -31,7 +31,7 @@ export function InspirationToolbar() {
   const setFilter = useWorkbenchStore((state) => state.setFilter)
   const setContentType = useWorkbenchStore((state) => state.setContentType)
   const setViewMode = useWorkbenchStore((state) => state.setViewMode)
-  const toggleFavoritesOnly = useWorkbenchStore((state) => state.toggleFavoritesOnly)
+  const openFavoritesPanel = useWorkbenchStore((state) => state.openFavoritesPanel)
   const [openFilter, setOpenFilter] = useState<'view' | 'sort' | 'industry' | 'category' | 'date' | 'hotNode' | 'videoType' | 'source' | 'more' | ''>('')
   const [activePrimaryTab, setActivePrimaryTab] = useState<'square' | 'creative'>('creative')
   const contentType = filters.contentType
@@ -72,7 +72,7 @@ export function InspirationToolbar() {
         </div>
         <button
           className={`glass-pill h-10 px-4 text-sm ${filters.favoritesOnly ? 'text-white ring-[#7b5cff]/60' : 'text-[#cfc7df]'}`}
-          onClick={toggleFavoritesOnly}
+          onClick={openFavoritesPanel}
         >
           <Heart size={18} className={filters.favoritesOnly ? 'fill-[#ff6aa9] text-[#ff6aa9]' : ''} />
           我的收藏
